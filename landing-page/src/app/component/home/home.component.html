@@ -1,0 +1,189 @@
+<!-- Hero Section -->
+<div class="min-h-screen bg-background dark:bg-dark-background" id="home">
+  <header
+    class="sticky top-0 z-50 bg-background/80 backdrop-blur-sm dark:bg-dark-background/80 border-b border-border dark:border-dark-border">
+    <nav class="container mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <div class=" flex items-center text-2xl tracking-wider text-foreground dark:text-dark-foreground">
+          <img src="../../../assets/Logo2.png" alt="logo" class="h-9 w-9 mr-1"> BizData
+        </div>
+        <div class="hidden md:flex space-x-8">
+          <a href="#home"
+            class="text-foreground dark:text-dark-foreground hover:text-primary dark:hover:text-dark-primary">Home</a>
+          <a href="#features"
+            class="text-foreground dark:text-dark-foreground hover:text-primary dark:hover:text-dark-primary">Biz
+            Data</a>
+          <a href="#about"
+            class="text-foreground dark:text-dark-foreground hover:text-primary dark:hover:text-dark-primary">Sobre
+            nosotros</a>
+          <a href="#pricing"
+            class="hidden text-foreground dark:text-dark-foreground hover:text-primary dark:hover:text-dark-primary">Planes</a>
+          <a href="#contact"
+            class="text-foreground dark:text-dark-foreground hover:text-primary dark:hover:text-dark-primary">Contacto</a>
+          <!-- <a href="https://application.bizdata.com.ar/#/login" class="text-foreground dark:text-dark-foreground hover:text-primary dark:hover:text-dark-primary">Login</a> -->
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="container mx-auto px-4 py-16 relative">
+    <div class="lg:w-1/2">
+      <img src="../../../assets/Logo PNG_Mesa de trabajo 1.png" alt="Business Management" class="rounded-lg w-full">
+    </div>
+    <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+      <div class="lg:w-1/2">
+        <h1 class="text-4xl md:text-5xl font-bold text-foreground dark:text-dark-foreground mb-6">Gestioná tu negocio
+          como un profesional</h1>
+        <p class="text-xl text-muted-foreground dark:text-dark-muted-foreground mb-8">Descubrí cómo BizData te ayuda a
+          tomar el control total de tus proveedores, clientes, ventas y mucho +.</p>
+        <button href="#contact" (click)="startFree()"
+          class="bg-primary text-primary-foreground px-8 py-4 rounded-lg hover:bg-accent transition-all">Start Free
+          Trial</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-16 bg-card dark:bg-dark-card" id="features">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12 text-foreground dark:text-dark-foreground">Potenciá tu negocio con
+        BizData </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="p-6 bg-background dark:bg-dark-background rounded-lg shadow-lg text-center"
+          *ngFor="let feature of keyFeatures">
+          <i [class]="feature.icon + ' text-4xl text-primary dark:text-dark-primary mb-4'"></i>
+          <h3 class="text-xl font-semibold text-foreground dark:text-dark-foreground mb-3">{{feature.title}}</h3>
+          <p class="text-muted-foreground dark:text-dark-muted-foreground">{{feature.description}}</p>
+          <div class="mt-4 text-2xl font-bold text-primary dark:text-dark-primary">{{feature.stat}}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- About Section -->
+  <section class="bg-card dark:bg-dark-card py-16" id="about">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12 text-foreground dark:text-dark-foreground">Sobre nosotros</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center p-6" *ngFor="let value of coreValues">
+          <i [class]="value.icon + ' text-4xl text-primary dark:text-dark-primary mb-4'"></i>
+          <h3 class="text-xl font-semibold text-foreground dark:text-dark-foreground mb-2">{{value.title}}</h3>
+          <p class="text-muted-foreground dark:text-dark-muted-foreground">{{value.description}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="hidden py-16" id="pricing">
+    <div class="container mx-auto px-4 text-foreground dark:text-dark-foreground">
+      <h2 class="text-3xl font-bold text-center mb-12 text-foreground dark:text-dark-foreground">Planes</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-card dark:bg-dark-card p-8 rounded-lg shadow-lg" *ngFor="let plan of pricingPlans">
+          <h3 class="text-2xl font-bold mb-4">{{plan.name}}</h3>
+          <div class="text-3xl font-bold mb-6">${{plan.price}}<span class="text-lg">/month</span></div>
+          <ul class="mb-8">
+            <li class="mb-2 flex items-center" *ngFor="let feature of plan.features">
+              <i class="fas fa-check text-accent mr-2"></i>{{feature}}
+            </li>
+          </ul>
+          <button
+            class="w-full bg-primary text-primary-foreground py-3 rounded-lg hover:bg-accent transition-all">Choose
+            {{plan.name}}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="bg-card dark:bg-dark-card py-16" id="contact">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12 text-foreground dark:text-dark-foreground">Contactanos</h2>
+      <div class="max-w-2xl mx-auto">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()"
+          class="space-y-6 text-foreground dark:text-dark-foreground">
+          <div>
+            <input type="text" formControlName="Asunto" placeholder="Motivo"
+              class="w-full p-3 rounded-lg border border-input dark:border-dark-input bg-background dark:bg-dark-background">
+            <div *ngIf="contactForm.get('fullName')?.touched && contactForm.get('Asunto')?.invalid"
+              class="text-destructive mt-1">Por favor ingrese un motivo</div>
+          </div>
+          <div>
+            <input type="text" formControlName="Nombre" placeholder="Nombre"
+              class="w-full p-3 rounded-lg border border-input dark:border-dark-input bg-background dark:bg-dark-background">
+            <div *ngIf="contactForm.get('fullName')?.touched && contactForm.get('fullName')?.invalid"
+              class="text-destructive mt-1">Por favor ingrese su nombre</div>
+          </div>
+          <div>
+            <input type="email" formControlName="Mail" placeholder="Email"
+              class="w-full p-3 rounded-lg border border-input dark:border-dark-input bg-background dark:bg-dark-background">
+            <div *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.invalid"
+              class="text-destructive mt-1">Por favor ingrese un email valido</div>
+          </div>
+          <div>
+            <textarea formControlName="Mensaje" placeholder="Mensaje" rows="5"
+              class="w-full p-3 rounded-lg border border-input dark:border-dark-input bg-background dark:bg-dark-background"></textarea>
+          </div>
+          <button type="submit" [disabled]="!contactForm.valid" (click)="sendMsg(contactForm)"
+            class="w-full bg-primary text-primary-foreground py-3 rounded-lg hover:bg-accent transition-all disabled:opacity-50">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div *ngIf="showSuccessMessage" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+    <div class="bg-white p-6 rounded-lg shadow-lg text-center max-w-sm">
+      <h2 class="text-xl font-semibold text-green-600 mb-2">¡Enviado!</h2>
+      <p class="text-gray-700">Tu solicitud fue enviada exitosamente.</p>
+      <button (click)="closeModal()" class="mt-4 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <footer class="bg-card dark:bg-dark-card text-foreground dark:text-dark-foreground py-12">
+    <div class="container mx-auto px-4 text-center space-y-6">
+
+      <!-- Llamado a acción -->
+      <h2 class="text-2xl font-bold">
+        ¿Querés una landing o desarrollo web como este?
+      </h2>
+      <p class="text-muted-foreground dark:text-dark-muted-foreground max-w-xl mx-auto">
+        Somos el equipo detrás de BizData. Si buscás una presencia online profesional para tu negocio,
+        <strong>contactanos</strong> para ayudarte a lograrlo.
+      </p>
+      <a href="#contact"
+        class="inline-block bg-primary text-white dark:bg-dark-primary px-6 py-2 rounded hover:bg-accent transition">
+        Escribinos
+      </a>
+
+      <!-- Redes sociales -->
+      <!-- <div class="flex justify-center space-x-6 mt-8">
+          <a href="https://facebook.com/bizdata" target="_blank" aria-label="Facebook" class="text-primary dark:text-dark-primary text-2xl hover:text-accent">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://instagram.com/bizdata" target="_blank" aria-label="Instagram" class="text-primary dark:text-dark-primary text-2xl hover:text-accent">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://linkedin.com/company/bizdata" target="_blank" aria-label="LinkedIn" class="text-primary dark:text-dark-primary text-2xl hover:text-accent">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/bizdata" target="_blank" aria-label="GitHub" class="text-primary dark:text-dark-primary text-2xl hover:text-accent">
+            <i class="fab fa-github"></i>
+          </a>
+        </div> -->
+
+      <!-- Copyright -->
+      <p class="text-sm text-muted-foreground dark:text-dark-muted-foreground mt-6">
+        © 2025 BizData. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Theme Toggle -->
+  <button (click)="toggleTheme()" [class]="isDarkMode ? 'px-2 py-1' : 'px-2 py-0.5'"
+    class="fixed bottom-4 right-4 rounded-full bg-primary text-primary-foreground">
+    <i [class]="isDarkMode ? 'fas fa-sun' : 'fas fa-moon'"></i>
+  </button>
+</div>
